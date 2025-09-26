@@ -1,0 +1,366 @@
+/* Estilos específicos da interface do cliente */
+.servicos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.servico-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.servico-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.servico-card .preco {
+    font-size: 2.2rem;
+    color: #ffa500;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+.servico-card .tempo {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-top: 0.5rem;
+}
+
+.servico-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 165, 0, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.servico-card:hover::before {
+    left: 100%;
+}
+
+.servico-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffa500;
+    box-shadow: 0 10px 30px rgba(255, 165, 0, 0.4);
+    animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+    0% {
+        border-color: #ffa500;
+        box-shadow: 0 10px 30px rgba(255, 165, 0, 0.4);
+    }
+    50% {
+        border-color: #ff6b6b;
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
+    }
+    100% {
+        border-color: #ffa500;
+        box-shadow: 0 10px 30px rgba(255, 165, 0, 0.4);
+    }
+}
+
+.datas-container {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.data-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.data-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 165, 0, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.data-card:hover::before {
+    left: 100%;
+}
+
+.data-card:hover,
+.data-card.selecionado {
+    border-color: #ffa500;
+    transform: scale(1.1);
+    animation: pulse-border 2s infinite;
+}
+
+.data-card .dia-semana {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.data-card .dia {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.data-card .mes {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.horarios-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.horario-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    font-size: 1.2rem;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+}
+
+.horario-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 165, 0, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.horario-card:hover::before {
+    left: 100%;
+}
+
+.horario-card:hover,
+.horario-card.selecionado {
+    border-color: #ffa500;
+    background: rgba(255, 165, 0, 0.2);
+    animation: pulse-border 2s infinite;
+}
+
+.horario-card.indisponivel {
+    background: rgba(255, 0, 0, 0.3) !important;
+    border-color: rgba(255, 0, 0, 0.5) !important;
+    color: #ffcccc !important;
+    cursor: not-allowed !important;
+    opacity: 0.4 !important;
+    font-size: 0.8rem !important;
+    transform: rotate(-15deg) !important;
+    font-style: italic !important;
+    text-shadow: 0 0 2px rgba(0,0,0,0.5) !important;
+    box-shadow: inset 0 0 10px rgba(255, 0, 0, 0.3) !important;
+}
+
+.horario-card.indisponivel::before {
+    content: '🛑' !important;
+    position: absolute !important;
+    top: 5px !important;
+    left: 5px !important;
+    font-size: 0.8rem !important;
+    transform: rotate(15deg) !important;
+}
+
+.horario-card.indisponivel:hover {
+    transform: rotate(-15deg) scale(1.05) !important;
+    background: rgba(255, 0, 0, 0.4) !important;
+    border-color: rgba(255, 0, 0, 0.7) !important;
+}
+
+#form-dados {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+#form-dados input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+#form-dados input::placeholder {
+    color: #ccc;
+}
+
+#form-dados input:focus {
+    outline: none;
+    border-color: #ff6b6b;
+}
+
+.comprovante-area {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255, 165, 0, 0.1);
+    border-radius: 10px;
+    margin: 1rem 0;
+}
+
+.comprovante-area label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+#comprovante {
+    padding: 0.5rem !important;
+}
+
+button[type="submit"] {
+    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+    border: none;
+    border-radius: 10px;
+    padding: 1rem 2rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+}
+
+.resumo {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+.resumo h3 {
+    font-size: 2rem;
+    color: #ffa500;
+    margin-bottom: 1rem;
+}
+
+.resumo p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+}
+
+.btn-voltar-etapa {
+    background: linear-gradient(45deg, #ff4444, #cc0000) !important;
+    border: none !important;
+    border-radius: 50% !important;
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 1rem !important;
+    font-weight: bold !important;
+    color: #fff !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    position: absolute !important;
+    top: 20px !important;
+    left: 20px !important;
+    margin: 0 !important;
+    z-index: 100 !important;
+    animation: pulse-back-btn 2s infinite, float-back-btn 3s ease-in-out infinite;
+}
+
+@keyframes pulse-back-btn {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(255, 68, 68, 0);
+    }
+}
+
+@keyframes float-back-btn {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+.btn-voltar-etapa:hover {
+    transform: translateY(-2px) scale(1.1) !important;
+    box-shadow: 0 5px 20px rgba(255, 68, 68, 0.4) !important;
+    animation: none !important;
+}
+
+.btn-voltar-etapa:active {
+    transform: translateY(0) scale(0.95) !important;
+}
+
+@media (max-width: 768px) {
+    .servicos {
+        grid-template-columns: 1fr;
+    }
+    .container {
+        padding: 10px;
+    }
+    .titulo {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+    .servicos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

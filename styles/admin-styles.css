@@ -1,0 +1,798 @@
+/* Estilos específicos do painel administrativo */
+.painel-admin {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    z-index: 2000;
+    overflow-y: auto;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.admin-header h2 {
+    font-size: 2rem;
+    color: #ffa500;
+    text-align: center;
+    flex: 1;
+}
+
+.btn-logout {
+    background: #ff6b6b;
+    border: none;
+    border-radius: 10px;
+    padding: 0.8rem 1.5rem;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.abas-admin {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.aba-btn {
+    background: transparent;
+    border: 2px solid #ffa500;
+    border-radius: 10px;
+    padding: 0.8rem 1.5rem;
+    color: #ffa500;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.aba-btn.active,
+.aba-btn:hover {
+    background: #ffa500;
+    color: #000;
+}
+
+.aba-conteudo {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.aba-conteudo h3 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: #ffa500;
+}
+
+.form-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-admin input,
+.form-admin select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.form-admin button {
+    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+    border: none;
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 1.1rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Estilos do Calendário Administrativo */
+.calendario-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.calendario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.btn-nav-mes {
+    background: rgba(255, 165, 0, 0.2);
+    border: 2px solid #ffa500;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: #ffa500;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-nav-mes:hover {
+    background: #ffa500;
+    color: #000;
+}
+
+.mes-ano {
+    font-size: 1.5rem;
+    color: #ffa500;
+    margin: 0;
+}
+
+.calendario {
+    width: 100%;
+}
+
+.dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.dia-semana-header {
+    text-align: center;
+    font-weight: bold;
+    color: #ccc;
+    font-size: 0.9rem;
+    padding: 0.5rem;
+}
+
+.dias-mes {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.dia-calendario {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    position: relative;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.dia-calendario:hover:not(.invalido):not(.vazio) {
+    border-color: #ffa500;
+    transform: scale(1.05);
+}
+
+.dia-calendario.selecionado {
+    background: #ffa500;
+    color: #000;
+    border-color: #ffa500;
+}
+
+.dia-calendario.invalido {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.dia-calendario.vazio {
+    background: transparent;
+}
+
+.numero-dia {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.indicador-agendamentos {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background: #ff6b6b;
+    color: #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.agendamentos-selecionados {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem;
+}
+
+.titulo-data-selecionada {
+    font-size: 1.3rem;
+    color: #ffa500;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Estilos do Financeiro */
+.financeiro-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.resumo-financeiro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-financeiro {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.card-financeiro:hover {
+    transform: translateY(-5px);
+    border-color: #ffa500;
+    box-shadow: 0 10px 30px rgba(255, 165, 0, 0.3);
+}
+
+.card-financeiro.total {
+    background: linear-gradient(135deg, #ffa500, #ff6b6b);
+    color: #000;
+}
+
+.card-financeiro h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #ccc;
+}
+
+.card-financeiro.total h4 {
+    color: #000;
+}
+
+.card-financeiro .valor {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ffa500;
+}
+
+.card-financeiro.total .valor {
+    color: #000;
+}
+
+.filtros-financeiro {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.filtros-container {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn-filtrar {
+    background: linear-gradient(45deg, #ffa500, #ff6b6b);
+    border: none;
+    border-radius: 10px;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-filtrar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 165, 0, 0.4);
+}
+
+.item-servico-financeiro {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.item-servico-financeiro:hover {
+    border-color: #ffa500;
+    transform: translateY(-2px);
+}
+
+.item-agendamento-filtro {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.item-agendamento-filtro:hover {
+    border-color: #ffa500;
+    transform: translateY(-2px);
+}
+
+.item-agendamento-filtro h5 {
+    font-size: 1.1rem;
+    color: #ffa500;
+    margin-bottom: 0.5rem;
+}
+
+.item-agendamento-filtro p {
+    margin: 0.3rem 0;
+    color: #ccc;
+}
+
+/* Upload de Imagem */
+.upload-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.upload-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    color: #ccc;
+}
+
+#imagem-servico {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    padding: 1rem;
+    cursor: pointer;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    overflow: hidden;
+    text-align: center;
+}
+
+.imagem-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffa500;
+    margin: 0 auto;
+}
+
+.servico-imagem-container {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1rem auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #ffa500;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.servico-imagem {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.servico-imagem-preview {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 1rem;
+}
+
+.acoes-agendamento {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.btn-whatsapp {
+    background: #25D366;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.btn-whatsapp:hover {
+    background: #128C7E;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+
+.btn-excluir {
+    background: #ff4444;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-excluir:hover {
+    background: #ff6666;
+    transform: translateY(-1px);
+}
+
+.btn-reagendar {
+    background: #ffa500;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 0.5rem;
+}
+
+.btn-reagendar:hover {
+    background: #ffcc66;
+    transform: translateY(-1px);
+}
+
+.btn-editar {
+    background: linear-gradient(45deg, #ffa500, #ffcc66);
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(255, 165, 0, 0.3);
+}
+
+.btn-editar:hover {
+    background: linear-gradient(45deg, #ffcc66, #ffa500);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 5px 20px rgba(255, 165, 0, 0.5);
+}
+
+.logo-preview-admin {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffa500;
+    margin: 0 auto;
+    display: block;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    background: transparent;
+    border-color: transparent;
+}
+
+.logo-preview-admin.expanded {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(2);
+    width: 400px;
+    height: 400px;
+    z-index: 3000;
+    border-width: 5px;
+    box-shadow: 0 0 50px rgba(255, 165, 0, 0.8);
+    background: transparent;
+    border-color: transparent;
+}
+
+.background-preview-admin {
+    width: 200px;
+    height: 120px;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 3px solid #ffa500;
+    margin: 0 auto;
+    display: block;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.upload-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid rgba(255, 165, 0, 0.3);
+}
+
+.upload-section h4 {
+    color: #ffa500;
+    margin-bottom: 1.5rem;
+}
+
+.background-upload {
+    margin-top: 2rem;
+}
+
+#background-upload {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 1rem;
+    cursor: pointer;
+    width: 150px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Container Manual */
+.manual-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.manual-calendario {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem;
+}
+
+.manual-calendario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+#horarios-manual-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.8rem;
+    margin: 1rem 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+#horarios-manual-container .horario-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+#horarios-manual-container .horario-card:hover,
+#horarios-manual-container .horario-card.selecionado {
+    border-color: #ffa500;
+    background: rgba(255, 165, 0, 0.2);
+}
+
+#horarios-manual-container .horario-card.indisponivel {
+    transform: rotate(-15deg) !important;
+    font-size: 0.7rem !important;
+}
+
+#horarios-manual-container .horario-card.indisponivel:hover {
+    transform: rotate(-15deg) scale(1.05) !important;
+}
+
+@media (max-width: 768px) {
+    .manual-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Modal de Confirmação */
+.modal-confirmacao {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-confirmacao.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-conteudo {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 3rem;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    border: 2px solid rgba(255, 165, 0, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+.modal-confirmacao.ativo .modal-conteudo {
+    transform: scale(1);
+}
+
+.modal-conteudo h3 {
+    font-size: 1.8rem;
+    color: #ffa500;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(255, 165, 0, 0.5);
+}
+
+.modal-conteudo p {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.modal-botoes {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-confirmar {
+    background: linear-gradient(45deg, #ff4444, #cc0000);
+    border: none;
+    border-radius: 15px;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(255, 68, 68, 0.4);
+}
+
+.btn-confirmar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 68, 68, 0.6);
+}
+
+.btn-cancelar {
+    background: linear-gradient(45deg, #666, #444);
+    border: none;
+    border-radius: 15px;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancelar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(102, 102, 102, 0.4);
+}
+
+/* Animação de pulse no botão de excluir quando ativo */
+@keyframes pulse-excluir {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(255, 68, 68, 0);
+    }
+}
+
+.btn-excluir.ativo {
+    animation: pulse-excluir 1.5s infinite;
+}
+
+#servico-manual {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 1.2rem;
+    font-size: 1.2rem;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffa500' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 20px;
+    padding-right: 3rem;
+}
+
+#servico-manual:hover {
+    border-color: #ffa500;
+    box-shadow: 0 5px 20px rgba(255, 165, 0, 0.3);
+}
+
+#servico-manual:focus {
+    outline: none;
+    border-color: #ffa500;
+    box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.3);
+}
+
+#servico-manual option {
+    background: #2d2d2d;
+    color: #fff;
+    padding: 1rem;
+    font-size: 1.1rem;
+}
+
+#servico-manual option:hover {
+    background: #ffa500;
+    color: #000;
+}
+
+/* Estilo para o container do select */
+.form-admin select {
+    position: relative;
+}
+
+.form-admin select::after {
+    content: '▼';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffa500;
+    pointer-events: none;
+    font-size: 1.2rem;
+}

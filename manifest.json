@@ -1,0 +1,19 @@
+{
+    "name": "Barbearia Fabinho Cortes",
+    "short_name": "Barbearia FC",
+    "description": "Agendamento online para barbearia",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#1a1a1a",
+    "theme_color": "#ffa500",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "logo para o app.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
+

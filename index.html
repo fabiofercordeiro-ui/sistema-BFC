@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Fabinho Cortes - Agendamento Online</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffa500">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Barbearia FC">
+    <link rel="apple-touch-icon" href="logo para o app.png">
+    
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(registration => {
+                    console.log('ServiceWorker registrado com sucesso:', registration);
+                })
+                .catch(error => {
+                    console.log('Falha ao registrar ServiceWorker:', error);
+                });
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/admin-styles.css">
+    <link rel="stylesheet" href="styles/client-styles.css">
+</head>
+<body>
+    <!-- Botão do Menu Administrativo -->
+    <div id="btn-admin" class="btn-admin">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+    </div>
+    
+    <!-- Tela de Login -->
+    <div id="tela-login" class="tela-login" style="display: none;">
+        <div class="login-container">
+            <h2>Área do Proprietário</h2>
+            <form id="form-login">
+                <button type="submit">Entrar</button>
+                <button type="button" id="btn-voltar-login" class="btn-voltar">Voltar</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Painel Administrativo -->
+    <div id="painel-admin" class="painel-admin" style="display: none;">
+        <div class="admin-header">
+            <h2>Painel Administrativo</h2>
+            <button id="btn-logout" class="btn-logout">Sair</button>
+        </div>
+        
+        <div class="abas-admin">
+            <button class="aba-btn active" data-aba="agendamentos">Agendamentos</button>
+            <button class="aba-btn" data-aba="servicos">Serviços</button>
+            <button class="aba-btn" data-aba="manual">Agend. Manual</button>
+            <button class="aba-btn" data-aba="financeiro">Financeiro</button>
+        </div>
+        
+        <div id="conteudo-abas">
+            <!-- Aba Agendamentos -->
+            <div id="aba-agendamentos" class="aba-conteudo">
+                <h3>Agendamentos</h3>
+                <div class="calendario-container">
+                    <div class="calendario-header">
+                        <button id="btn-mes-anterior" class="btn-nav-mes">‹</button>
+                        <h4 id="mes-ano" class="mes-ano"></h4>
+                        <button id="btn-mes-proximo" class="btn-nav-mes">›</button>
+                    </div>
+                    <div id="calendario" class="calendario"></div>
+                </div>
+                <div id="agendamentos-selecionados" class="agendamentos-selecionados">
+                    <h4 id="titulo-data-selecionada" class="titulo-data-selecionada">Selecione uma data no calendário</h4>
+                    <div id="lista-agendamentos" class="lista-agendamentos"></div>
+                </div>
+            </div>
+            
+            <!-- Aba Serviços -->
+            <div id="aba-servicos" class="aba-conteudo" style="display: none;">
+                <h3>Gerenciar Serviços</h3>
+                <form id="form-novo-servico" class="form-admin">
+                    <input type="text" id="nome-servico" placeholder="Nome do Serviço" required>
+                    <input type="number" id="preco-servico" placeholder="Preço (R$)" required>
+                    <input type="number" id="tempo-servico" placeholder="Tempo (min)" required>
+                    <div class="upload-container">
+                        <label for="imagem-servico" class="upload-label">
+                            <span>Foto do Serviço</span>
+                            <input type="file" id="imagem-servico" accept="image/*">
+                        </label>
+                        <img id="imagem-servico-preview" class="imagem-preview" style="display: none;">
+                    </div>
+                    <button type="submit">Adicionar Serviço</button>
+                </form>
+                <div id="lista-servicos" class="lista-servicos"></div>
+                
+                <!-- Upload de Logo e Fundo no final da lista -->
+                <div class="upload-section" style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid rgba(255, 165, 0, 0.3);">
+                    <h4 style="color: #ffa500; margin-bottom: 1.5rem;">Configurações Visuais</h4>
+                    <div class="upload-container logo-upload">
+                        <label for="logo-upload" class="upload-label">
+                            <span>Logo da Barbearia</span>
+                            <input type="file" id="logo-upload" accept="image/*">
+                        </label>
+                        <img id="logo-preview-admin" class="logo-preview-admin" style="display: none;">
+                    </div>
+                    <div class="upload-container background-upload" style="margin-top: 2rem;">
+                        <label for="background-upload" class="upload-label">
+                            <span>Fundo de Tela</span>
+                            <input type="file" id="background-upload" accept="image/*">
+                        </label>
+                        <img id="background-preview-admin" class="background-preview-admin" style="display: none;">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Aba Agendamento Manual -->
+            <div id="aba-manual" class="aba-conteudo" style="display: none;">
+                <h3>Agendamento Manual</h3>
+                <div class="manual-container">
+                    <div class="manual-calendario">
+                        <div class="manual-calendario-header">
+                            <button id="btn-manual-mes-anterior" class="btn-nav-mes">‹</button>
+                            <h4 id="manual-mes-ano" class="mes-ano"></h4>
+                            <button id="btn-manual-mes-proximo" class="btn-nav-mes">›</button>
+                        </div>
+                        <div id="manual-calendario" class="calendario"></div>
+                    </div>
+                    
+                    <form id="form-agendamento-manual" class="form-admin">
+                        <input type="text" id="nome-manual" placeholder="Nome do Cliente" required>
+                        <input type="tel" id="telefone-manual" placeholder="Telefone" required>
+                        <select id="servico-manual" required></select>
+                        <input type="hidden" id="data-manual" required>
+                        <div id="horarios-manual-container" class="horarios-container"></div>
+                        <input type="hidden" id="horario-manual" required>
+                        <button type="submit">Agendar</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Aba Financeiro -->
+            <div id="aba-financeiro" class="aba-conteudo" style="display: none;">
+                <h3>Financeiro</h3>
+                <div class="financeiro-container">
+                    <div class="resumo-financeiro">
+                        <div class="card-financeiro">
+                            <h4>Ganhos do Dia</h4>
+                            <p class="valor" id="ganhos-dia">R$ 0,00</p>
+                        </div>
+                        <div class="card-financeiro">
+                            <h4>Ganhos da Semana</h4>
+                            <p class="valor" id="ganhos-semana">R$ 0,00</p>
+                        </div>
+                        <div class="card-financeiro">
+                            <h4>Ganhos do Mês</h4>
+                            <p class="valor" id="ganhos-mes">R$ 0,00</p>
+                        </div>
+                        <div class="card-financeiro total">
+                            <h4>Total Geral</h4>
+                            <p class="valor" id="ganhos-total">R$ 0,00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="filtros-financeiro">
+                        <h4>Filtrar por Período</h4>
+                        <div class="filtros-container">
+                            <input type="date" id="data-inicio" placeholder="Data Inicial">
+                            <input type="date" id="data-fim" placeholder="Data Final">
+                            <button id="btn-filtrar" class="btn-filtrar">Filtrar</button>
+                            <button id="btn-limpar" class="btn-limpar">Limpar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="detalhes-financeiro">
+                        <h4>Detalhes por Serviço</h4>
+                        <div id="lista-servicos-financeiro" class="lista-servicos-financeiro"></div>
+                    </div>
+                    
+                    <div class="agendamentos-filtrados">
+                        <h4>Agendamentos do Período</h4>
+                        <div id="lista-agendamentos-filtrados" class="lista-agendamentos-filtro"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container" id="container-cliente">
+        <div class="logo-container">
+            <img id="logo-image" class="logo-image" src="" alt="Logo Barbearia Fabinho Cortes" style="display: none; background: transparent;">
+            <h1 class="titulo">Barbearia Fabinho Cortes</h1>
+        </div>
+        
+        <!-- Etapa 1: Escolha do Serviço -->
+        <div id="etapa-servico" class="etapa">
+            <h2>Escolha seu Serviço</h2>
+            <div class="servicos">
+                <div class="servico-card" data-servico="corte-simples" data-preco="30" data-tempo="40">
+                    <div class="servico-imagem-container">
+                        <img src="" alt="Corte de Cabelo" class="servico-imagem" style="display: none;">
+                    </div>
+                    <h3>Corte de Cabelo</h3>
+                    <p class="preco">R$ 30</p>
+                    <p class="tempo">40 min</p>
+                </div>
+                <div class="servico-card" data-servico="corte-combo" data-preco="40" data-tempo="60">
+                    <div class="servico-imagem-container">
+                        <img src="" alt="Corte Combo" class="servico-imagem" style="display: none;">
+                    </div>
+                    <h3>Corte Combo</h3>
+                    <p class="preco">R$ 40</p>
+                    <p class="tempo">1 hora</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Etapa 2: Escolha da Data e Horário -->
+        <div id="etapa-data-horario" class="etapa" style="display: none;">
+            <h2>Escolha Data e Horário</h2>
+            <div id="datas-container" class="datas-container"></div>
+            <div id="horarios-container" class="horarios-container"></div>
+            <button type="button" id="btn-voltar-data" class="btn-voltar-etapa">Voltar</button>
+        </div>
+
+        <!-- Etapa 3: Dados do Cliente -->
+        <div id="etapa-dados" class="etapa" style="display: none;">
+            <h2>Seus Dados</h2>
+            <form id="form-dados">
+                <input type="text" id="nome" placeholder="Nome" required>
+                <input type="text" id="sobrenome" placeholder="Sobrenome" required>
+                <input type="tel" id="telefone" placeholder="Telefone (WhatsApp)" required>
+                <div class="comprovante-area">
+                    <p style="font-size: 1.1rem; color: #ffa500; margin-bottom: 1rem;">
+                        <strong>Após finalizar, você receberá as instruções para enviar o comprovante por WhatsApp</strong>
+                    </p>
+                </div>
+                <button type="submit">Finalizar Agendamento</button>
+            </form>
+            <button type="button" id="btn-voltar-dados" class="btn-voltar-etapa">Voltar</button>
+        </div>
+
+        <!-- Resumo do Agendamento -->
+        <div id="resumo" class="resumo" style="display: none;">
+            <h3>Agendamento Confirmado!</h3>
+            <p id="resumo-texto"></p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { BookingSystem } from './modules/bookingSystem.js';
+        import { AdminSystem } from './modules/adminSystem.js';
+        
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', () => {
+            const bookingSystem = new BookingSystem();
+            const adminSystem = new AdminSystem();
+            
+            // Make admin system accessible globally for HTML event handlers
+            window.adminSystem = adminSystem;
+            
+            // Initialize booking system
+            bookingSystem.init();
+            
+            // Initialize admin system
+            adminSystem.init();
+        });
+    </script>
+</body>
+</html>
